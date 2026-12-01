@@ -76,7 +76,7 @@ services:
       - cookie_dir:/var/tmp
 
   frigate:
-    image: 1maa/frigate:latest@sha256:c75ec4ae8a40e6517ffe0f2fe1cffb2d4e97e9adeb7b644ca8ab75a8761b50ab
+    image: 1maa/frigate:latest@sha256:271a3e60c50effc5264ca3de0020f579cd023638d4e53dfcfca9e9329a799a5a
     command: --network signet
     depends_on:
       node:
@@ -118,7 +118,7 @@ services:
       - fulcrum_data:/data
 
   mempool-web:
-    image: 1maa/mempool.guide:frontend@sha256:71f3f22b91f9461942f6cb3fdc0271f57bb0c9a6d1af20629487c9caab42ec7c
+    image: 1maa/mempool.guide:frontend@sha256:c08942a12081e2af767602c5c7d9842a1124f0d86110b9d3ce672d928dc7d1cf
     depends_on:
       mempool-api:
         condition: service_started
@@ -133,7 +133,7 @@ services:
     restart: unless-stopped
 
   mempool-api:
-    image: 1maa/mempool.guide:backend@sha256:022611e522821924afff1c904426d42320a732839b4b7f05169c2e91a960f7d2
+    image: 1maa/mempool.guide:backend@sha256:0b278afda1f679ba80a4f9493abde9d53c7275b2309b8a121fafac412dc93708
     depends_on:
       node:
         condition: service_healthy
@@ -178,7 +178,7 @@ services:
     restart: unless-stopped
 
   valkey:
-    image: valkey/valkey:9-alpine@sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b
+    image: valkey/valkey:9-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
     environment:
       - VALKEY_EXTRA_FLAGS=--unixsocket /run/valkey/valkey.sock --unixsocketperm 660
     healthcheck:
